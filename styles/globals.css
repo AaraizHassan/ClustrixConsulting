@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply transition-colors duration-300;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-light-bg text-slate-900;
+}
+
+body.dark {
+  @apply bg-dark-bg text-light-bg;
+}
+
+/* Hero and Section Backgrounds */
+.animated-gradient-bg {
+  @apply relative overflow-hidden;
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 25%, #0369a1 75%, #0f766e 100%);
+  background-size: 100% 100%;
+}
+
+/* Grid Background Pattern */
+.grid-bg {
+  @apply relative;
+  background-image:
+    linear-gradient(0deg, transparent 24%, rgba(30, 64, 175, 0.03) 25%, rgba(30, 64, 175, 0.03) 26%, transparent 27%, transparent 74%, rgba(30, 64, 175, 0.03) 75%, rgba(30, 64, 175, 0.03) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(30, 64, 175, 0.03) 25%, rgba(30, 64, 175, 0.03) 26%, transparent 27%, transparent 74%, rgba(30, 64, 175, 0.03) 75%, rgba(30, 64, 175, 0.03) 76%, transparent 77%, transparent);
+  background-size: 50px 50px;
+}
+
+.dark .grid-bg {
+  background-image:
+    linear-gradient(0deg, transparent 24%, rgba(30, 64, 175, 0.08) 25%, rgba(30, 64, 175, 0.08) 26%, transparent 27%, transparent 74%, rgba(30, 64, 175, 0.08) 75%, rgba(30, 64, 175, 0.08) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(30, 64, 175, 0.08) 25%, rgba(30, 64, 175, 0.08) 26%, transparent 27%, transparent 74%, rgba(30, 64, 175, 0.08) 75%, rgba(30, 64, 175, 0.08) 76%, transparent 77%, transparent);
+  background-size: 50px 50px;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  @apply bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow;
+}
+
+.dark .glass-card {
+  @apply bg-slate-800 border border-slate-700 rounded-lg shadow-sm hover:shadow-md transition-shadow;
+}
+
+/* Soft Glowing Borders */
+.glow-border {
+  @apply border border-blue-200 shadow-sm;
+}
+
+.dark .glow-border {
+  @apply border border-blue-900 shadow-sm;
+}
+
+/* Smooth scroll animation utilities */
+.scroll-fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover effects */
+.hover-lift {
+  @apply transition-transform duration-300 hover:transform hover:-translate-y-1;
+}
+
+/* Text gradient */
+.text-gradient {
+  @apply text-blue-900;
+}
+
+.dark .text-gradient {
+  @apply text-white;
+}
+
+/* Section styling */
+.section-padding {
+  @apply py-16 md:py-24 lg:py-32;
+}
+
+.section-container {
+  @apply px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto;
+}
+
+/* Heading styles */
+h1 {
+  @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
+}
+
+h2 {
+  @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight;
+}
+
+h3 {
+  @apply text-2xl md:text-3xl font-bold tracking-tight;
+}
+
+/* Link styles */
+a {
+  @apply hover:text-blue-600 dark:hover:text-blue-400;
+}
+
+/* Button base styles */
+.btn-base {
+  @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300;
+}
+
+.btn-primary {
+  @apply btn-base bg-blue-600 text-white hover:bg-blue-700 active:scale-95;
+}
+
+.btn-secondary {
+  @apply btn-base bg-cyan-500 text-white hover:bg-cyan-600 active:scale-95;
+}
+
+.dark .btn-primary {
+  @apply bg-blue-500 hover:bg-blue-600;
+}
+
+.dark .btn-secondary {
+  @apply bg-cyan-500 hover:bg-cyan-600;
+}
+
+/* Accessibility improvements */
+.sr-only {
+  @apply absolute w-1 h-1 p-0 -m-1 overflow-hidden border-0;
+  clip-path: inset(50%);
+}
+
+/* Focus visible for keyboard navigation */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-blue-500;
+}
+
+/* Print styles */
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    @apply animate-none transition-none !important;
+  }
+}
